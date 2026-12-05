@@ -445,6 +445,7 @@ public sealed partial class ImageConverterViewModel : ViewModelBase, IDisposable
     {
         List<string> outputFiles = [];
         string extension = ImageConverterService.GetFileExtension(format);
+        string fileNameTemplate = Path.ChangeExtension(outputFileName, extension);
 
         foreach (string filePath in imageFiles)
         {
@@ -461,8 +462,7 @@ public sealed partial class ImageConverterViewModel : ViewModelBase, IDisposable
 
             string sourceName = Path.GetFileNameWithoutExtension(filePath);
             string outputPath = Path.Combine(outputFolderPath,
-                outputFileName.Replace("$filename", sourceName, StringComparison.Ordinal));
-            outputPath = Path.ChangeExtension(outputPath, extension);
+                fileNameTemplate.Replace("$filename", sourceName, StringComparison.Ordinal));
             ImageConverterService.Save(source, outputPath, format, quality, backgroundColor, pngOptions, jpegSubsampling,
                 gifQuality, pngBitDepth, bmpBitDepth, webpCompression);
             outputFiles.Add(outputPath);
