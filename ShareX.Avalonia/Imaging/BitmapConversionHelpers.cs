@@ -110,6 +110,10 @@ namespace ShareX.AvaloniaUI.Imaging
                             }
                         }
                     }
+
+                    if (locked.AlphaFormat == Avalonia.Platform.AlphaFormat.Opaque)
+                        FillOpaqueAlpha(skBitmap);
+
                     return skBitmap;
                 }
             }
@@ -121,7 +125,29 @@ namespace ShareX.AvaloniaUI.Imaging
                 var skBitmap = new SKBitmap(info);
                 var pixels = skBitmap.GetPixels(out IntPtr length);
                 avaloniaBitmap.CopyPixels(new PixelRect(0, 0, pixelSize.Width, pixelSize.Height), pixels, (int)length, info.RowBytes);
+
+                if (avaloniaBitmap.AlphaFormat == Avalonia.Platform.AlphaFormat.Opaque)
+                    FillOpaqueAlpha(skBitmap);
+
                 return skBitmap;
+            }
+        }
+
+        /// <summary>
+        /// Opaque Avalonia bitmaps may leave the alpha byte undefined (for example 0 when a 24 bpp DIB
+        /// from the clipboard is converted to 32 bpp), which a Premul target would read as transparent.
+        /// </summary>
+        private static void FillOpaqueAlpha(SKBitmap skBitmap)
+        {
+            unsafe
+            {
+                byte* pixels = (byte*)skBitmap.GetPixels();
+                int rowBytes = skBitmap.RowBytes;
+                for (int y = 0; y < skBitmap.Height; y++)
+                {
+                    byte* row = pixels + y * rowBytes;
+                    for (int x = 0; x < skBitmap.Width; x++) row[x * 4 + 3] = 255;
+                }
             }
         }
 
