@@ -52,6 +52,7 @@ public sealed record HotkeyTaskOption(int Value, string Name, string Category, s
 public sealed class HotkeySettingsItem : INotifyPropertyChanged
 {
     private HotkeyTaskOption? _selectedTask;
+    private string _description = string.Empty;
     private string _hotkeyText = string.Empty;
     private HotkeyRegistrationState _registrationState;
     private bool _isCustomized;
@@ -64,8 +65,28 @@ public sealed class HotkeySettingsItem : INotifyPropertyChanged
     public HotkeyTaskOption? SelectedTask
     {
         get => _selectedTask;
-        set => SetField(ref _selectedTask, value);
+        set
+        {
+            if (SetField(ref _selectedTask, value))
+            {
+                OnPropertyChanged(nameof(DisplayName));
+            }
+        }
     }
+
+    public string Description
+    {
+        get => _description;
+        set
+        {
+            if (SetField(ref _description, value))
+            {
+                OnPropertyChanged(nameof(DisplayName));
+            }
+        }
+    }
+
+    public string DisplayName => string.IsNullOrEmpty(Description) ? SelectedTask?.Name ?? string.Empty : Description;
 
     public string HotkeyText
     {

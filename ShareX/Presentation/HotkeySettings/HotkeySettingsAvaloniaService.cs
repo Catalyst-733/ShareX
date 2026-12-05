@@ -187,6 +187,7 @@ internal sealed class HotkeySettingsAvaloniaService : IHotkeySettingsService
         HotkeySettings settings = GetSettings(item);
         HotkeyItemSnapshot snapshot = InvokeOnMainThread(() => new HotkeyItemSnapshot(
             Convert.ToInt32(settings.TaskSettings.Job),
+            settings.TaskSettings.Description ?? string.Empty,
             settings.HotkeyInfo.ToString(),
             settings.HotkeyInfo.Status switch
             {
@@ -197,6 +198,7 @@ internal sealed class HotkeySettingsAvaloniaService : IHotkeySettingsService
             !settings.TaskSettings.IsUsingDefaultSettings));
 
         item.SelectedTask = _taskOptions.FirstOrDefault(x => x.Value == snapshot.TaskValue);
+        item.Description = snapshot.Description;
         item.HotkeyText = snapshot.HotkeyText;
         item.RegistrationState = snapshot.State;
         item.IsCustomized = snapshot.IsCustomized;
@@ -310,6 +312,7 @@ internal sealed class HotkeySettingsAvaloniaService : IHotkeySettingsService
 
     private sealed record HotkeyItemSnapshot(
         int TaskValue,
+        string Description,
         string HotkeyText,
         HotkeyRegistrationState State,
         bool IsCustomized);

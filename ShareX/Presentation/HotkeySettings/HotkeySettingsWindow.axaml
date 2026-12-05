@@ -182,7 +182,7 @@
                                                                                     Width="18"
                                                                                     Foreground="{DynamicResource ShareX.Brush.Accent.Icon}"/>
                                                             <TextBlock Grid.Column="1"
-                                                                       Text="{Binding SelectedTask.Name}"
+                                                                       Text="{Binding DisplayName}"
                                                                        FontWeight="Normal"
                                                                        TextTrimming="CharacterEllipsis"/>
                                                             <controls:IconPresenter Grid.Column="2"
